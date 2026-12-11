@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">双模输入法</string>
+    <string name="ime_name">双模输入法（键盘 + 网页）</string>
+    <string name="subtype_zh">中文 · 拼音键盘</string>
+    <string name="subtype_en">English · QWERTY</string>
+
+    <string name="main_title">双模输入法</string>
+    <string name="main_subtitle">一个输入法窗口，两种形态：拼音键盘与网页浏览器。</string>
+    <string name="main_status_title">当前状态</string>
+    <string name="ime_enabled">已启用</string>
+    <string name="ime_disabled">未启用</string>
+    <string name="ime_selected">当前输入法</string>
+    <string name="ime_not_selected">未选中</string>
+    <string name="step_enable">1. 启用输入法</string>
+    <string name="step_select">2. 选择输入法</string>
+    <string name="step_test">3. 聚焦下方输入框开始测试</string>
+    <string name="test_hint">在这里输入中文或英文；点击键盘上的“网页”按钮，输入法窗口会整体切换为浏览器。</string>
+    <string name="usage_title">使用提示</string>
+    <string name="usage_body">• 键盘顶部的“网页”按钮会把整个输入法窗口切换成浏览器，不打开新 Activity，也不悬浮在其他应用上。\n• 浏览器顶部的地址栏可输入网址或搜索词，内置地址输入小键盘，不依赖系统软键盘。\n• 点击“⌨ 键盘”随时回到拼音键盘；返回键会先退网页、再回键盘。\n• 受 Android 平台限制，IME 窗口不是焦点窗口，网页表单无法直接接收系统软键盘输入；地址栏输入已由输入法内置键盘完整支持。</string>
+    <string name="open_settings_failed">无法打开输入法设置，请手动前往系统设置。</string>
+</resources>

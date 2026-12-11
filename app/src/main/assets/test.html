@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3">
+<title>内置测试页</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 18px 40px;
+    font-family: -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #18222c; background: #f6f9fc; line-height: 1.7;
+  }
+  .tag { display: inline-block; padding: 4px 9px; border-radius: 6px; background: #dff7fa; color: #08707d; font-size: 11px; font-weight: 700; }
+  h1 { font-size: 23px; margin: 10px 0 4px; }
+  .sub { color: #647787; font-size: 13px; margin: 0 0 18px; }
+  .card { background: #fff; border: 1px solid #e3ebf2; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(18,42,60,.04); }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  p { margin: 0 0 10px; font-size: 13px; color: #3e5262; }
+  button {
+    appearance: none; border: 0; border-radius: 10px; padding: 11px 16px;
+    background: #0f8b9b; color: #fff; font-size: 14px; font-weight: 700;
+  }
+  button:active { transform: scale(.98); }
+  #count { color: #0f8b9b; font-weight: 800; }
+  a { color: #0b7f8f; font-weight: 600; }
+  .rows { margin-top: 8px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #e2eaf1; font-size: 12px; }
+  .row:last-child { border-bottom: 0; }
+  .row span:last-child { color: #738594; text-align: right; }
+  .note { font-size: 12px; color: #7c6a45; background: #fff8e8; border: 1px solid #f4e3bd; border-radius: 10px; padding: 11px 12px; }
+</style>
+</head>
+<body>
+  <span class="tag">OFFLINE TEST PAGE</span>
+  <h1>内置测试页</h1>
+  <p class="sub">用于验证 WebView 加载、页面滚动、链接跳转与 JavaScript 交互。</p>
+
+  <div class="card">
+    <h2>JavaScript 交互</h2>
+    <p>点击按钮，计数由页面脚本更新：<span id="count">0</span></p>
+    <button id="btn" onclick="tap()">点我 +1</button>
+  </div>
+
+  <div class="card">
+    <h2>链接与返回</h2>
+    <p>点击 <a href="https://example.com/">example.com</a> 会在同一个 WebView 内打开。之后使用顶部“←”或系统返回键回到本页。</p>
+  </div>
+
+  <div class="card">
+    <h2>滚动测试</h2>
+    <div class="rows" id="rows"></div>
+  </div>
+
+  <div class="note">提示：Android 的输入法窗口不是焦点窗口，网页表单不能直接调用系统软键盘；地址栏输入由输入法内置小键盘完成。本页的滚动、链接与脚本交互不受影响。</div>
+
+  <script>
+    var count = 0;
+    function tap() {
+      count += 1;
+      document.getElementById('count').textContent = count;
+      if (count === 1) document.getElementById('btn').textContent = '很好，再点一次';
+      if (count >= 5) document.getElementById('btn').textContent = '交互正常 ✓';
+    }
+    var rows = document.getElementById('rows');
+    for (var i = 1; i <= 14; i++) {
+      var row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<span>测试行 ' + i + '</span><span>WebView 滚动区域 · ' + (i * 36) + 'px</span>';
+      rows.appendChild(row);
+    }
+  </script>
+</body>
+</html>

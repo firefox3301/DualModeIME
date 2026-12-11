@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=3">
+<title>双模浏览器 · 主页</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #e8f4f8;
+    background:
+      radial-gradient(900px 420px at 10% -10%, rgba(77,208,225,.22), transparent 60%),
+      radial-gradient(700px 380px at 110% 10%, rgba(255,202,107,.14), transparent 55%),
+      #0b1118;
+    padding: 22px 18px 30px;
+  }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; color: #4dd0e1; font-weight: 700; }
+  h1 { font-size: 27px; margin: 8px 0 6px; letter-spacing: -.02em; }
+  .lead { margin: 0 0 20px; font-size: 14px; line-height: 1.65; color: #9fb2bf; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px;
+    padding: 6px 10px; border: 1px solid rgba(77,208,225,.36);
+    border-radius: 999px; background: rgba(77,208,225,.08);
+    color: #8ee8f2; font-size: 11px; font-weight: 600;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4dd0e1; box-shadow: 0 0 10px #4dd0e1; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  a.tile {
+    display: block; padding: 14px; border-radius: 14px; text-decoration: none;
+    color: #eaf6fa; background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .12s ease, background .12s ease;
+  }
+  a.tile:active { transform: scale(.975); background: rgba(255,255,255,.11); }
+  .tile .name { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .tile .desc { display: block; font-size: 11px; color: #8fa5b3; line-height: 1.45; }
+  .tile .mark { float: right; color: #4dd0e1; font-size: 18px; margin-top: -2px; }
+  .section-title { margin: 22px 0 10px; font-size: 12px; color: #7f95a3; letter-spacing: .08em; }
+  .tips {
+    margin-top: 20px; padding: 14px; border-radius: 14px;
+    background: rgba(255,202,107,.07); border: 1px solid rgba(255,202,107,.18);
+    font-size: 12px; line-height: 1.7; color: #d9c9a5;
+  }
+  .tips b { color: #ffca6b; }
+  .footer { margin-top: 18px; font-size: 10px; color: #526775; text-align: center; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="badge"><span class="dot"></span> WEB MODE · 输入法窗口内浏览</div>
+  <div class="eyebrow">DUAL MODE IME</div>
+  <h1>双模浏览器</h1>
+  <p class="lead">当前页面直接运行在输入法窗口中。点击顶部地址栏输入网址或搜索词，点击“⌨ 键盘”即可回到拼音键盘。</p>
+
+  <div class="grid">
+    <a class="tile" href="https://www.baidu.com/">
+      <span class="mark">↗</span><span class="name">百度</span>
+      <span class="desc">中文搜索与资讯</span>
+    </a>
+    <a class="tile" href="https://cn.bing.com/">
+      <span class="mark">↗</span><span class="name">Bing</span>
+      <span class="desc">网页搜索</span>
+    </a>
+    <a class="tile" href="https://example.com/">
+      <span class="mark">↗</span><span class="name">Example</span>
+      <span class="desc">标准测试页面</span>
+    </a>
+    <a class="tile" href="https://ime.local/test">
+      <span class="mark">↗</span><span class="name">本地测试页</span>
+      <span class="desc">离线可用的交互与滚动测试</span>
+    </a>
+  </div>
+
+  <div class="section-title">操作提示</div>
+  <div class="tips">
+    <b>地址栏</b>：点击浏览器顶部地址条，使用内置小键盘输入，支持 <b>https://</b>、域名和搜索关键词。<br>
+    <b>返回键盘</b>：点击右上角“⌨ 键盘”，网页状态会保留，切换回来可继续浏览。<br>
+    <b>系统返回键</b>：优先关闭地址输入层，其次网页后退，最后回到键盘。
+  </div>
+  <div class="footer">DUAL MODE IME · WEBVIEW INSIDE INPUT METHOD</div>
+</body>
+</html>
